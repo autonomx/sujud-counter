@@ -1,6 +1,22 @@
 package dev.sujudcounter.ui
 
 import android.content.Context
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -8,8 +24,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MyLocation
-import androidx.compose.material.icons.filled.North
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -54,7 +68,9 @@ import kotlin.math.sin
 fun QiblaMapTab(lat: Double, lon: Double) {
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    val map = remember { createMap(context, lat, lon) }
+    // Map rotation in degrees (the map is drawn turned clockwise by this much), for the needle.
+    var orientation by remember { mutableFloatStateOf(0f) }
+    val map = remember { createMap(context, lat, lon) { orientation = it } }
 
     DisposableEffect(lifecycle) {
         val observer = LifecycleEventObserver { _, e ->
@@ -81,30 +97,84 @@ fun QiblaMapTab(lat: Double, lon: Double) {
         Box(Modifier.fillMaxWidth().weight(1f).clipToBounds()) {
             AndroidView(factory = { map }, modifier = Modifier.fillMaxSize())
             Column(Modifier.align(Alignment.TopEnd).padding(12.dp)) {
-                FilledTonalIconButton(onClick = { map.mapOrientation = 0f }) {
-                    Icon(Icons.Filled.North, stringResource(R.string.map_north_up))
+                NorthNeedle(orientation) {
+                    map.controller.animateTo(map.mapCenter, map.zoomLevelDouble, 400L, 0f)
                 }
-                FilledTonalIconButton(onClick = {
+                Gap(8)
+                MapButton(stringResource(R.string.update_location), onClick = {
                     setStart(map, GeoPoint(lat, lon)); map.controller.animateTo(GeoPoint(lat, lon), 18.5, 600L)
                 }) {
-                    Icon(Icons.Filled.MyLocation, stringResource(R.string.update_location))
+                    Icon(Icons.Filled.MyLocation, null, tint = Palette.Teal)
                 }
             }
         }
     }
 }
 
+/** Reports every change of the map's rotation (gestures and animations both go through here). */
+private class RotationAwareMapView(context: Context) : MapView(context) {
+    // Set after construction: MapView's own constructor may already set the orientation.
+    var onRotate: ((Float) -> Unit)? = null
+
+    override fun setMapOrientation(degrees: Float, forceRedraw: Boolean) {
+        super.setMapOrientation(degrees, forceRedraw)
+        onRotate?.invoke(mapOrientation)
+    }
+}
+
+/**
+ * Round compass button: the red half of the needle always points to north on the map.
+ * Tapping turns the map back to north up.
+ */
+@Composable
+private fun NorthNeedle(orientation: Float, onClick: () -> Unit) {
+    val label = stringResource(R.string.map_north_up)
+    MapButton(label, onClick) {
+        Box(Modifier.fillMaxSize().rotate(orientation), contentAlignment = Alignment.TopCenter) {
+            Text(
+                stringResource(R.string.map_north_letter), color = NeedleRed, fontSize = 10.sp,
+                fontWeight = FontWeight.Bold, lineHeight = 10.sp, modifier = Modifier.padding(top = 3.dp),
+            )
+            // Slim needle centred on the button, so it turns about its middle.
+            Canvas(Modifier.fillMaxSize().padding(horizontal = 21.dp, vertical = 15.dp)) {
+                val cx = size.width / 2
+                val mid = size.height / 2
+                drawPath(Path().apply {
+                    moveTo(cx, 0f); lineTo(size.width, mid); lineTo(0f, mid); close()
+                }, NeedleRed)
+                drawPath(Path().apply {
+                    moveTo(cx, size.height); lineTo(size.width, mid); lineTo(0f, mid); close()
+                }, Palette.Text)
+            }
+        }
+    }
+}
+
+private val NeedleRed = Color(0xFFE5484D)
+
+@Composable
+private fun MapButton(label: String, onClick: () -> Unit, content: @Composable () -> Unit) {
+    Box(
+        Modifier.size(52.dp).shadow(4.dp, CircleShape).clip(CircleShape)
+            .background(Palette.Card.copy(alpha = 0.92f))
+            .clickable(onClickLabel = label, onClick = onClick)
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) { content() }
+}
+
 private const val LINE_TAG = "qibla-line"
 private const val MARKER_TAG = "me"
 
-private fun createMap(context: Context, lat: Double, lon: Double): MapView {
+private fun createMap(context: Context, lat: Double, lon: Double, onRotate: (Float) -> Unit): MapView {
     Configuration.getInstance().apply {
         load(context, context.getSharedPreferences("osmdroid", Context.MODE_PRIVATE))
         // OSM's tile policy requires an identifying user agent.
         userAgentValue = context.packageName
     }
     val start = GeoPoint(lat, lon)
-    return MapView(context).apply {
+    return RotationAwareMapView(context).apply {
+        this.onRotate = onRotate
         clipToOutline = true
         outlineProvider = android.view.ViewOutlineProvider.BOUNDS
         setTileSource(TileSourceFactory.MAPNIK)
