@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Own design: a prayer mat (rounded arch) with a phone resting on it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="@color/icon_foreground"
+        android:pathData="M36,34 Q54,18 72,34 L72,80 Q72,84 68,84 L40,84 Q36,84 36,80 Z"/>
+    <path android:fillColor="#0F2A24"
+        android:pathData="M41,40 Q54,28 67,40 L67,79 L41,79 Z"/>
+    <path android:fillColor="#E0E6E2"
+        android:pathData="M47,52 L61,52 Q63,52 63,54 L63,72 Q63,74 61,74 L47,74 Q45,74 45,72 L45,54 Q45,52 47,52 Z"/>
+    <path android:fillColor="@color/icon_foreground"
+        android:pathData="M49,56 L59,56 L59,70 L49,70 Z"/>
+</vector>

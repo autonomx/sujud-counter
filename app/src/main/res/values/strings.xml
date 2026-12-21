@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sujud Counter</string>
+    <string name="language_name">English</string>
+    <string name="choose_language">Language</string>
+
+    <!-- Start screen -->
+    <string name="start">Start</string>
+    <string name="start_instruction">Before pressing \"Start\", place your phone flat on the prayer mat, screen up, where your chest will be in sujud: between your face (chin) and knees.</string>
+    <string name="illustration_head">face</string>
+    <string name="illustration_knees">knees</string>
+    <string name="illustration_phone">phone here</string>
+    <string name="quick_access">Quick access</string>
+    <string name="prayer_schedule">Prayer schedule</string>
+    <string name="prayer_schedule_sub">Today\'s prayer times (Shia)</string>
+    <string name="qibla">Qibla</string>
+    <string name="qibla_sub">Real-time Qibla direction</string>
+    <string name="about">About</string>
+    <string name="about_body">The phone\'s front camera measures how much light reaches it. When you go into sujud your body covers the phone and the light drops sharply; when you rise it comes back. Each drop-and-rise is one sujud, and two sujud make one rakaat.\n\nThe camera image is never stored or sent anywhere: only its brightness is used.\n\nIt vibrates once for each sujud and twice when a rakaat is complete.</string>
+    <string name="menu">Menu</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Counter -->
+    <string name="rakaat_label">rakaat</string>
+    <string name="sujud_count">%1$s sujud</string>
+    <string name="status_place_phone">Place the phone flat on the mat, screen up</string>
+    <string name="status_hold_still">Hold still…</string>
+    <string name="status_ready">Ready</string>
+    <string name="status_sujud">Sujud</string>
+    <string name="status_paused">Paused</string>
+    <string name="status_max_reached">Maximum rakaat reached</string>
+    <string name="camera_needed">The camera is needed to detect sujud.</string>
+    <string name="grant_camera">Allow camera</string>
+    <string name="camera_failed">Camera error: %1$s</string>
+    <string name="back">Back</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="reset">Reset</string>
+
+    <!-- Settings -->
+    <string name="settings">Settings</string>
+    <string name="adjust_brightness">Adjust brightness</string>
+    <string name="use_phone_brightness">Use phone brightness</string>
+    <string name="adjust_text_size">Adjust text size</string>
+    <string name="text_style">Text style</string>
+    <string name="text_light">Light</string>
+    <string name="text_normal">Normal</string>
+    <string name="text_bold">Bold</string>
+    <string name="starting_number">Starting rakaat number</string>
+    <string name="start_from">Start from %1$s</string>
+    <string name="start_from_0_hint">Shows completed rakaat</string>
+    <string name="start_from_1_hint">Shows the rakaat you are in</string>
+    <string name="max_rakaat">Maximum rakaat limit</string>
+    <string name="unlimited_default">Unlimited (default)</string>
+    <string name="n_rakaat">%1$s rakaat</string>
+    <string name="max_rakaat_hint">Counting stops and the phone vibrates when this many rakaat are complete.</string>
+    <string name="compass_guide">Compass calibration guide</string>
+
+    <!-- Calibration -->
+    <string name="calibration_title">Calibrate the compass</string>
+    <string name="calibration_body">1. Take the phone out of any magnetic case or holder.\n2. Move away from metal, speakers, laptops and electrical cables.\n3. Hold the phone and slowly draw a figure-8 in the air three times, turning your wrist as you go.\n4. Check that \"Compass accuracy\" improves on the Qibla screen.</string>
+
+    <!-- Prayer times -->
+    <string name="prayer_fajr">Fajr</string>
+    <string name="prayer_sunrise">Sunrise</string>
+    <string name="prayer_dhuhr">Dhuhr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_sunset">Sunset</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Isha</string>
+    <string name="prayer_midnight">Midnight (Islamic)</string>
+    <string name="calculation_method">Calculation method</string>
+    <string name="method_tehran">University of Tehran (Institute of Geophysics)</string>
+    <string name="method_jafari">Shia Ithna-Ashari (Leva Institute, Qum)</string>
+    <string name="next_prayer_in">%1$s in %2$s</string>
+    <string name="duration_hm">%1$sh %2$sm</string>
+    <string name="duration_m">%1$sm</string>
+    <string name="location_needed">Your location is needed to calculate prayer times and the Qibla.</string>
+    <string name="use_my_location">Use my location</string>
+    <string name="update_location">Update location</string>
+    <string name="location_value">Location: %1$s, %2$s</string>
+    <string name="locating">Finding your location…</string>
+    <string name="location_unavailable">Couldn\'t get your location. Check that location is turned on.</string>
+    <string name="previous_day">Previous day</string>
+    <string name="next_day">Next day</string>
+    <string name="today">Today</string>
+    <string name="reminder_on">Reminder on</string>
+    <string name="reminder_off">Reminder off</string>
+    <string name="notifications_denied">Notifications are turned off for this app, so reminders can\'t be shown.</string>
+    <string name="exact_alarm_hint">Reminders may arrive a few minutes late. Allow \"Alarms &amp; reminders\" for exact times.</string>
+    <string name="allow">Allow</string>
+    <string name="notification_channel">Prayer times</string>
+    <string name="notification_text">It\'s time for %1$s (%2$s)</string>
+    <string name="midnight_note">Midnight: halfway between sunset and Fajr.</string>
+
+    <!-- Qibla -->
+    <string name="qibla_bearing">Qibla: %1$s° from true north</string>
+    <string name="qibla_bearing_magnetic">Qibla: %1$s° (magnetic)</string>
+    <string name="facing_qibla">You are facing the Qibla</string>
+    <string name="turn_right">Turn right %1$s°</string>
+    <string name="turn_left">Turn left %1$s°</string>
+    <string name="compass_accuracy">Compass accuracy: ±%1$s°</string>
+    <string name="compass_accuracy_unknown">Compass accuracy: unknown</string>
+    <string name="needs_calibration">The compass needs calibrating: slowly move the phone in a figure-8.</string>
+    <string name="interference">Magnetic interference: move away from metal, speakers or a magnetic case.</string>
+    <string name="hold_flat">Hold the phone flat (or fully upright) for an accurate reading.</string>
+    <string name="declination_note">Corrected for magnetic declination (%1$s°)</string>
+    <string name="distance_kaaba">Distance to the Kaaba: %1$s km</string>
+    <string name="no_compass">This phone has no compass sensor.</string>
+
+    <!-- Qibla tabs -->
+    <string name="tab_compass">Compass</string>
+    <string name="tab_map">Map</string>
+    <string name="tab_sun">Sun</string>
+    <string name="compass_tip">Indoors, steel, wiring and appliances bend the compass by 5-15°. For a reliable direction at home use the Map; on a clear day use the Sun.</string>
+    <string name="compass_sun_corrected">Sun-corrected at this spot by %1$s°</string>
+    <string name="map_help">The teal line points to the Kaaba. Zoom in on your building and note which wall or corner it crosses. If your position is off, long-press the map to move it: that shifts the line sideways but doesn\'t change its direction.</string>
+    <string name="map_north_up">North up</string>
+    <string name="sun_intro">The sun\'s direction is known exactly for any time and place, so it shows the Qibla without relying on the phone\'s compass.</string>
+    <string name="sun_now">Sun now: %1$s° from north, %2$s° above the horizon</string>
+    <string name="sun_below">The sun is below the horizon.</string>
+    <string name="qibla_times_today">Qibla by the sun today</string>
+    <string name="qibla_times_tomorrow">Tomorrow</string>
+    <string name="no_sun_alignment">The sun doesn\'t line up with the Qibla in daylight on this day.</string>
+    <string name="sun_ahead">%1$s: face the sun and you are facing the Qibla.</string>
+    <string name="sun_behind">%1$s: put the sun directly behind you and you are facing the Qibla (your shadow points to it).</string>
+    <string name="calibrate_with_sun">Calibrate the compass with the sun</string>
+    <string name="calibrate_with_sun_help">Stand where you pray (or at a window there), aim the camera at the sun, and the app measures how far off the compass is at this spot. The correction is used within 150 m of here.</string>
+    <string name="calibration_saved">Compass corrected by %1$s° here (%2$s)</string>
+    <string name="remove">Remove</string>
+    <string name="sun_not_up">Available when the sun is up.</string>
+    <string name="sun_calibrated">Saved: the compass needed %1$s° of correction here.</string>
+    <string name="sun_aim_title">Aim the camera at the sun</string>
+    <string name="sun_aim_help">Don\'t look directly at the sun. Move the phone until the sun is inside the ring on screen, then tap the button.</string>
+    <string name="sun_aim_status">Sun: %1$s°, %2$s° up · Camera: %3$s°, %4$s° up</string>
+    <string name="sun_aim_mismatch">The camera is %1$s° higher or lower than the sun should be. Aim at the sun.</string>
+    <string name="sun_aim_button">The sun is in the ring</string>
+</resources>
