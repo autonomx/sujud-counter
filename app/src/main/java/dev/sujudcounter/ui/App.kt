@@ -49,7 +49,7 @@ fun SujudApp(activity: MainActivity) {
             onBack = ::back,
             onOpen = ::go,
         )
-        Screen.PRAYER -> PrayerScreen(settings = settings, store = store, onBack = ::back)
+        Screen.PRAYER -> PrayerScreen(settings = settings, store = store, calendarRequest = activity.calendarRequest, onBack = ::back)
         Screen.QIBLA -> QiblaScreen(compass = activity.compass, settings = settings, store = store, onBack = ::back)
     }
 }

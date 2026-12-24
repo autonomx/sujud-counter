@@ -8,12 +8,14 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.mutableStateOf
+import dev.sujudcounter.calendar.EventAlarms
 import dev.sujudcounter.detect.CounterEngine
 import dev.sujudcounter.prayer.PrayerAlarms
 import dev.sujudcounter.qibla.Compass
 import dev.sujudcounter.ui.Screen
 import dev.sujudcounter.ui.SujudApp
 import dev.sujudcounter.ui.SujudTheme
+import java.time.LocalDate
 
 class MainActivity : ComponentActivity() {
 
@@ -25,12 +27,16 @@ class MainActivity : ComponentActivity() {
     /** Screen requested by a notification tap. */
     val openRequest = mutableStateOf<Screen?>(null)
 
+    /** Day to show in the calendar, requested by an occasion reminder. */
+    val calendarRequest = mutableStateOf<LocalDate?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         engine = CounterEngine(this)
         compass = Compass(this)
         PrayerAlarms.reschedule(this)
+        EventAlarms.reschedule(this)
         handleOpen(intent)
         setContent {
             SujudTheme { SujudApp(this) }
@@ -48,7 +54,14 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun handleOpen(intent: Intent?) {
-        if (intent?.getStringExtra(EXTRA_OPEN) == OPEN_PRAYER) openRequest.value = Screen.PRAYER
+        when (intent?.getStringExtra(EXTRA_OPEN)) {
+            OPEN_PRAYER -> openRequest.value = Screen.PRAYER
+            OPEN_CALENDAR -> {
+                calendarRequest.value = intent.getStringExtra(EXTRA_DATE)
+                    ?.let { runCatching { LocalDate.parse(it) }.getOrNull() } ?: LocalDate.now()
+                openRequest.value = Screen.PRAYER
+            }
+        }
     }
 
     /** Per-app language (Android 13+); the activity is recreated in the new language. */
@@ -59,5 +72,7 @@ class MainActivity : ComponentActivity() {
     companion object {
         const val EXTRA_OPEN = "open"
         const val OPEN_PRAYER = "prayer"
+        const val OPEN_CALENDAR = "calendar"
+        const val EXTRA_DATE = "date"
     }
 }

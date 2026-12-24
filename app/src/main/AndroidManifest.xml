@@ -39,6 +39,7 @@
             android:screenOrientation="portrait" />
 
         <receiver android:name=".prayer.PrayerAlarmReceiver" android:exported="false" />
+        <receiver android:name=".calendar.EventAlarmReceiver" android:exported="false" />
         <receiver android:name=".prayer.RescheduleReceiver" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />

@@ -141,5 +141,8 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
 
 /** Boot, time change, time-zone change, app update, exact-alarm permission change. */
 class RescheduleReceiver : BroadcastReceiver() {
-    override fun onReceive(context: Context, intent: Intent) = PrayerAlarms.reschedule(context)
+    override fun onReceive(context: Context, intent: Intent) {
+        PrayerAlarms.reschedule(context)
+        dev.sujudcounter.calendar.EventAlarms.reschedule(context)
+    }
 }

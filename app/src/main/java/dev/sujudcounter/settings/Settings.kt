@@ -3,6 +3,7 @@ package dev.sujudcounter.settings
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
+import dev.sujudcounter.calendar.CalendarKind
 import dev.sujudcounter.prayer.Prayer
 import dev.sujudcounter.prayer.PrayerMethod
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -42,6 +43,17 @@ data class AppSettings(
     val longitude: Double? = null,
     val locationTime: Long = 0,
     val calibrations: List<Calibration> = emptyList(),
+    /** Days added to Umm al-Qura Hijri dates to match local moon sighting, -2..2. */
+    val hijriOffset: Int = 0,
+    /** The calendar the month view follows; null = by language (Solar Hijri in Farsi). */
+    val calendarKind: CalendarKind? = null,
+    /** Occasions to be reminded of, by [dev.sujudcounter.calendar.ShiaEvent.key]. */
+    val eventReminders: Set<String> = emptySet(),
+    val remindOnDay: Boolean = true,
+    val remindDayBefore: Boolean = false,
+    /** Reminder times, in minutes after midnight. */
+    val onDayMinutes: Int = 8 * 60,
+    val dayBeforeMinutes: Int = 20 * 60,
 ) {
     val hasLocation get() = latitude != null && longitude != null
 
@@ -94,6 +106,13 @@ class SettingsStore private constructor(context: Context) {
         longitude = prefs.getString("lon", null)?.toDoubleOrNull(),
         locationTime = prefs.getLong("locationTime", 0),
         calibrations = prefs.getString("calibrations", "")!!.split('|').mapNotNull { Calibration.decode(it) },
+        hijriOffset = prefs.getInt("hijriOffset", 0).coerceIn(-2, 2),
+        calendarKind = prefs.getString("calendarKind", null)?.let { n -> CalendarKind.entries.firstOrNull { it.name == n } },
+        eventReminders = prefs.getStringSet("eventReminders", emptySet())!!.toSet(),
+        remindOnDay = prefs.getBoolean("remindOnDay", true),
+        remindDayBefore = prefs.getBoolean("remindDayBefore", false),
+        onDayMinutes = prefs.getInt("onDayMinutes", 8 * 60),
+        dayBeforeMinutes = prefs.getInt("dayBeforeMinutes", 20 * 60),
     )
 
     private fun save(s: AppSettings) = prefs.edit {
@@ -108,6 +127,13 @@ class SettingsStore private constructor(context: Context) {
         putString("lon", s.longitude?.toString())
         putLong("locationTime", s.locationTime)
         putString("calibrations", s.calibrations.joinToString("|") { it.encode() })
+        putInt("hijriOffset", s.hijriOffset)
+        putString("calendarKind", s.calendarKind?.name)
+        putStringSet("eventReminders", s.eventReminders)
+        putBoolean("remindOnDay", s.remindOnDay)
+        putBoolean("remindDayBefore", s.remindDayBefore)
+        putInt("onDayMinutes", s.onDayMinutes)
+        putInt("dayBeforeMinutes", s.dayBeforeMinutes)
     }
 
     private inline fun <reified E : Enum<E>> enumOr(name: String?, default: E): E =
