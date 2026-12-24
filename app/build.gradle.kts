@@ -1,6 +1,17 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
+}
+
+// Release signing comes from a file outside the repo (default ~/.sujud-counter/signing.properties,
+// or -PsujudSigning=<path>) with storeFile, storePassword, keyAlias and keyPassword.
+// Without it, release builds are left unsigned.
+val signingProps = Properties().apply {
+    val path = providers.gradleProperty("sujudSigning")
+        .orElse(System.getProperty("user.home") + "/.sujud-counter/signing.properties").get()
+    file(path).takeIf { it.exists() }?.inputStream()?.use { load(it) }
 }
 
 android {
@@ -14,8 +25,29 @@ android {
         // 33+: per-app language (LocaleManager) and notification permission.
         minSdk = 33
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
+    }
+
+    signingConfigs {
+        if (!signingProps.isEmpty) {
+            create("release") {
+                storeFile = file(signingProps.getProperty("storeFile"))
+                storePassword = signingProps.getProperty("storePassword")
+                keyAlias = signingProps.getProperty("keyAlias")
+                keyPassword = signingProps.getProperty("keyPassword")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            // R8 removes unused code (mostly the full Material icon set): ~115 MB debug APK -> a few MB.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.findByName("release")
+        }
     }
 
     buildFeatures {
